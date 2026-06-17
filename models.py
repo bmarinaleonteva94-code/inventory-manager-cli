@@ -27,15 +27,10 @@ class Supplier(Base):
     __tablename__ = 'suppliers'
 
     id:Mapped[int] = mapped_column(Integer, primary_key=True)
-
     name: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
-
-    phone: Mapped[int] = mapped_column(Text, nullable=False, unique=True)
-
-    email: Mapped[str] = mapped_column(Text, nullable=True, unique=True)
-
+    phone: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    email: Mapped[Optional[str]] = mapped_column(Text, nullable=True, unique=True)
     is_active: Mapped[bool] = mapped_column(Boolean, server_default=text("TRUE"))
-
     created_at: Mapped[date] = mapped_column(
         Date,
         server_default=text("CURRENT_DATE")
@@ -49,7 +44,9 @@ class Product(Base):
     __tablename__ = 'products'
 
     __table_args__ = (
-        CheckConstraint('purchase_price >= 0', 'selling_price >= 0', 'min_quantity >= 0')
+        CheckConstraint('purchase_price >= 0'), 
+        CheckConstraint('selling_price >= 0'), 
+        CheckConstraint('min_quantity >= 0')
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -68,12 +65,12 @@ class Product(Base):
         nullable=True
     )
 
-    purchase_price: Mapped[Optional[Decimal]] = mapped_column(
+    purchase_price: Mapped[Decimal] = mapped_column(
         Numeric(12,2),
         nullable=False
     )
 
-    selling_price: Mapped[Optional[Decimal]] = mapped_column(
+    selling_price: Mapped[Decimal] = mapped_column(
         Numeric(12,2),
         nullable=False
     )
@@ -103,21 +100,34 @@ class Product(Base):
     ) 
 
 
-class StockMovements(Base):
+class StockMovement(Base):
 
     __tablename__ = 'stock_movements'
 
     __table_args__= (
-        CheckConstraint('movement_type IN "IN" , "OUT", "ADJUST"')
+        CheckConstraint('movement_type IN ("IN" , "OUT", "ADJUST")'),
+        CheckConstraint('quantity > 0')
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
     product_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey('products.id'),
-        nullable=True
+        nullable=False
     )
 
-    movement_type: Mapped[str] = mapped_column(Text)
+    movement_type: Mapped[str] = mapped_column(Text, nullable=False)
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False)
+    comment: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at: Mapped[date] = mapped_column(
+        Date,
+        server_default=text("CURRENT_DATE"),
+        nullable=False
+    )
+    product: Mapped['Product'] = relationship(
+        back_populates='stock_movements'
+    )
+
+
 
     
