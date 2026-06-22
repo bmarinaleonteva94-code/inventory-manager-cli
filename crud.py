@@ -15,24 +15,20 @@ def create_category(name: str) -> Optional[Category]:
 def create_supplier(
     name: str, 
     phone: str, 
-    email: str, 
-    is_active: bool, 
-    created_at
+    email: str
  ) -> Optional[Supplier]:
     with SessionLocal() as session:
         supplier = Supplier(
             name=name,
             phone=phone,
-            email=email,
-            is_active=is_active,
-            created_at=created_at
+            email=email
         )
         session.add(supplier)
         session.commit()
         session.refresh(supplier)
         return supplier
     
-def create_product(name: str, sku: str, category_id: int, supplier_id: int, purchase_price: Decimal, selling_price: Decimal, min_quantity: int, is_active: bool, created_at) -> Optional[Product]:
+def create_product(name: str, sku: str, category_id: int, supplier_id: int, purchase_price: Decimal, selling_price: Decimal, min_quantity: int) -> Optional[Product]:
     with SessionLocal() as session:
         product = Product(
             name=name,
@@ -41,23 +37,20 @@ def create_product(name: str, sku: str, category_id: int, supplier_id: int, purc
             supplier_id=supplier_id,
             purchase_price=purchase_price,
             selling_price=selling_price,
-            min_quantity=min_quantity,
-            is_active=is_active,
-            created_at=created_at
+            min_quantity=min_quantity
         )
         session.add(product)
         session.commit()
         session.refresh(product)
         return product
     
-def create_stock_movement(product_id, movement_type, quantity, comment, created_at):
+def create_stock_movement(product_id, movement_type, quantity, comment):
     with SessionLocal() as session:
         stock_movement = StockMovement(
             product_id=product_id,
             movement_type=movement_type,
             quantity=quantity,
-            comment=comment,
-            created_at=created_at
+            comment=comment
         )
         session.add(stock_movement)
         session.commit()
@@ -344,7 +337,7 @@ def get_current_stock_by_product():
             })
         return stock_info
 
-def get_low_stock_products(threshold: int = 10) -> List[dict]:
+def get_low_stock_products(threshold: int = 10) :
     if not isinstance(threshold, int):
         raise TypeError(f"Параметр 'threshold' должен быть целым числом (int), получено: {type(threshold).__name__}")
     if threshold < 0:
