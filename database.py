@@ -5,13 +5,13 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 load_dotenv()
 
-DATABASE_URI = os.getenv("DATABASE_URI")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-if DATABASE_URI is None:
-    raise RuntimeError("DATABASE_URI не найден")
+if DATABASE_URL is None:
+    raise RuntimeError("DATABASE_URL не найден")
 
 engine = create_engine(
-    DATABASE_URI,
+    DATABASE_URL,
     echo=True
 )
 
