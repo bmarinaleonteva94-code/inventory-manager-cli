@@ -105,7 +105,7 @@ class StockMovement(Base):
     __tablename__ = 'stock_movements'
 
     __table_args__= (
-        CheckConstraint('movement_type IN ("IN" , "OUT", "ADJUST")'),
+        CheckConstraint("movement_type IN ('IN' , 'OUT', 'ADJUST')"),
         CheckConstraint('quantity > 0')
     )
 
