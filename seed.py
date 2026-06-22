@@ -43,4 +43,5 @@ def seed_database():
     create_stock_movement(paper.id, "OUT", 80, "Продажа 80 пачек бумаги")
     create_stock_movement(chair.id, "ADJUST", 1, "Корректировка остатка — обнаружена 1 дополнительная единица")
 
-    print("Тестовые данные успешно загружены в базу!")
+
+seed_database()
